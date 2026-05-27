@@ -16,6 +16,7 @@
             
             <nav class="nav-menu">
                 <a href="{{ url_for('index') }}" class="nav-link active">📊 Dashboard</a>
+                <a href="{{ url_for('carte') }}" class="nav-link">🗺️ Carte</a>
                 <a href="{{ url_for('informations') }}" class="nav-link">📖 Informations</a>
             </nav>
 
@@ -37,17 +38,17 @@
         <main class="main-content">
             
             <section class="kpi-section">
-                <div class="kpi-card glass-panel">
+                <div class="kpi-card glass-panel fade-in-up" style="animation-delay: 0.1s;">
                     <h3>👥 Population Locale</h3>
                     <div class="kpi-value" id="kpi-population">--</div>
                     <p class="kpi-context">Source: INSEE</p>
                 </div>
-                <div class="kpi-card glass-panel">
+                <div class="kpi-card glass-panel fade-in-up" style="animation-delay: 0.2s;">
                     <h3>💶 Prix Médian (m²)</h3>
                     <div class="kpi-value highlight" id="kpi-prix">-- €</div>
                     <p class="kpi-context">Tous biens confondus</p>
                 </div>
-                <div class="kpi-card glass-panel">
+                <div class="kpi-card glass-panel fade-in-up" style="animation-delay: 0.3s;">
                     <h3>📈 Volume Ventes</h3>
                     <div class="kpi-value" id="kpi-volume">--</div>
                     <p class="kpi-context">Transactions fiables</p>
@@ -55,13 +56,13 @@
             </section>
 
             <section class="charts-section">
-                <div class="chart-container glass-panel">
+                <div class="chart-container glass-panel fade-in-up" style="animation-delay: 0.4s;">
                     <h3>Prix Médian au m² par Type de Bien</h3>
                     <div class="canvas-wrapper">
                         <canvas id="barChart"></canvas>
                     </div>
                 </div>
-                <div class="chart-container glass-panel">
+                <div class="chart-container glass-panel fade-in-up" style="animation-delay: 0.5s;">
                     <h3>Répartition des Ventes (Volume)</h3>
                     <div class="canvas-wrapper">
                         <canvas id="doughnutChart"></canvas>
@@ -69,6 +70,33 @@
                 </div>
             </section>
             
+            <!-- Nouveaux Graphiques Avancés -->
+            <section class="charts-section advanced-charts" style="margin-top: 1.5rem; grid-template-columns: 1fr 1fr;">
+                <div class="chart-container glass-panel fade-in-up" style="animation-delay: 0.6s;">
+                    <h3>Évolution Temporelle (Volume par mois)</h3>
+                    <div class="canvas-wrapper">
+                        <canvas id="lineChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-container glass-panel fade-in-up" style="animation-delay: 0.7s;">
+                    <h3>Typologie des Ventes (Pièces)</h3>
+                    <div class="canvas-wrapper">
+                        <canvas id="stackedBarChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-container glass-panel fade-in-up" style="animation-delay: 0.8s;">
+                    <h3>Impact du Terrain sur le Prix (Maisons)</h3>
+                    <div class="canvas-wrapper">
+                        <canvas id="scatterChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-container glass-panel fade-in-up" style="animation-delay: 0.9s;">
+                    <h3>Marché du Neuf vs Ancien</h3>
+                    <div class="canvas-wrapper">
+                        <canvas id="donutNeufAncienChart"></canvas>
+                    </div>
+                </div>
+            </section>
         </main>
     </div>
 

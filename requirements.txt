@@ -1,7 +1,3 @@
-requests==2.32.3
-jupyter==1.1.1
+flask
 pandas
-matplotlib
-seaborn
-matplotlib-venn
-Flask
+requests

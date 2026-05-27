@@ -16,12 +16,13 @@
             
             <nav class="nav-menu">
                 <a href="{{ url_for('index') }}" class="nav-link">📊 Dashboard</a>
+                <a href="{{ url_for('carte') }}" class="nav-link">🗺️ Carte</a>
                 <a href="{{ url_for('informations') }}" class="nav-link active">📖 Informations</a>
             </nav>
         </aside>
 
         <main class="main-content">
-            <div class="info-page glass-panel">
+            <div class="info-page glass-panel fade-in-up" style="animation-delay: 0.1s;">
                 <header class="info-header">
                     <h1>Comprendre le Marché Immobilier</h1>
                     <p>Un guide simple pour interpréter les données de notre Dashboard.</p>
@@ -48,6 +49,26 @@
                     <p>Dans notre tableau de bord, vous remarquerez que la taille des parts du graphique correspond au <strong>Volume</strong> (le nombre de ventes).</p>
                     <p>C'est une règle d'or en analyse de données : <strong>un prix n'a aucune valeur s'il est basé sur un faible volume</strong>. Si le prix médian d'une maison explose de +50% en un an, mais qu'il n'y a eu que 2 ventes dans toute la ville, l'information n'est pas fiable (on appelle cela un <em>épiphénomène</em>).</p>
                     <p>C'est pourquoi notre algorithme filtre automatiquement les données et <strong>rejette les groupes ayant moins de 3 transactions</strong>. Seuls les indicateurs fiables vous sont présentés !</p>
+                </section>
+                <section class="info-section">
+                    <h2>Les Analyses Avancées du Dashboard</h2>
+                    <p>Pour aller plus loin que la simple moyenne, nous avons ajouté plusieurs modules de Data Science :</p>
+                    <ul>
+                        <li><strong>L'Évolution Temporelle :</strong> Un marché ne s'analyse pas sur une année fixe. Voir la courbe des prix au fil des mois permet d'identifier les saisons de vente et les tendances à long terme.</li>
+                        <li><strong>La Typologie (T1, T2...) :</strong> Identifier la demande locale. Si la ville vend majoritairement des T1/T2, c'est probablement une zone étudiante ou d'investissement locatif.</li>
+                        <li><strong>L'Impact du Terrain :</strong> Ce graphique (nuage de points) permet d'isoler la "prime au jardin" : combien les acheteurs paient en plus pour chaque mètre carré de terrain supplémentaire.</li>
+                        <li><strong>Le Neuf (VEFA) vs l'Ancien :</strong> Permet d'évaluer le dynamisme de construction de la ville.</li>
+                    </ul>
+                </section>
+
+                <section class="info-section">
+                    <h2>La Carte Interactive & la Heatmap</h2>
+                    <p>Au-delà des chiffres, l'immobilier est avant tout une affaire de <strong>localisation</strong>.</p>
+                    <p>En cliquant sur l'onglet "Carte", tu peux visualiser avec précision où se font les ventes. Pour faciliter l'analyse à grande échelle, nous avons implémenté une <strong>Heatmap (Carte de chaleur)</strong> :</p>
+                    <ul>
+                        <li>Plus la zone tend vers le rouge, plus la concentration de valeur foncière (la richesse des transactions) est élevée.</li>
+                        <li>Cela permet d'identifier instantanément le "centre bourgeois" d'une ville sans même en connaître la géographie au préalable !</li>
+                    </ul>
                 </section>
             </div>
         </main>
