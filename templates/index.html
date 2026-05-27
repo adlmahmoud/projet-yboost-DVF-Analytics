@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard DVF x INSEE</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <aside class="sidebar glass-panel">
+            <h2>🏠 DVF Analytics</h2>
+            <p class="subtitle">Marché Immobilier & Contexte</p>
+            
+            <nav class="nav-menu">
+                <a href="{{ url_for('index') }}" class="nav-link active">📊 Dashboard</a>
+                <a href="{{ url_for('informations') }}" class="nav-link">📖 Informations</a>
+            </nav>
+
+            <div class="filter-group">
+                <label for="commune-select">Ville</label>
+                <select id="commune-select" class="custom-select">
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="year-select">Année</label>
+                <select id="year-select" class="custom-select">
+                </select>
+            </div>
+            
+            <div class="loader" id="loader">Chargement...</div>
+        </aside>
+
+        <main class="main-content">
+            
+            <section class="kpi-section">
+                <div class="kpi-card glass-panel">
+                    <h3>👥 Population Locale</h3>
+                    <div class="kpi-value" id="kpi-population">--</div>
+                    <p class="kpi-context">Source: INSEE</p>
+                </div>
+                <div class="kpi-card glass-panel">
+                    <h3>💶 Prix Médian (m²)</h3>
+                    <div class="kpi-value highlight" id="kpi-prix">-- €</div>
+                    <p class="kpi-context">Tous biens confondus</p>
+                </div>
+                <div class="kpi-card glass-panel">
+                    <h3>📈 Volume Ventes</h3>
+                    <div class="kpi-value" id="kpi-volume">--</div>
+                    <p class="kpi-context">Transactions fiables</p>
+                </div>
+            </section>
+
+            <section class="charts-section">
+                <div class="chart-container glass-panel">
+                    <h3>Prix Médian au m² par Type de Bien</h3>
+                    <div class="canvas-wrapper">
+                        <canvas id="barChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-container glass-panel">
+                    <h3>Répartition des Ventes (Volume)</h3>
+                    <div class="canvas-wrapper">
+                        <canvas id="doughnutChart"></canvas>
+                    </div>
+                </div>
+            </section>
+            
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

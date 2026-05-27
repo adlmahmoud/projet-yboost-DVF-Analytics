@@ -1,0 +1,25 @@
+# Fichiers Python compilés
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environnements virtuels (si tu en utilises un)
+venv/
+env/
+.env/
+.venv/
+
+# IDE et OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Fichiers de données très lourds (optionnel, décommenter si besoin)
+# data/raw/*.json
+# data/clean/*.json
+
+# Base de données SQLite (décommenter si tu ne veux pas la push, 
+# mais pour un prof c'est souvent bien de la laisser pour qu'il teste direct)
+# *.db
+# dvf.db

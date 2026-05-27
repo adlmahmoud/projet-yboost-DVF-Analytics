@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informations & Pédagogie - DVF</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <aside class="sidebar glass-panel">
+            <h2>🏠 DVF Analytics</h2>
+            <p class="subtitle">Marché Immobilier & Contexte</p>
+            
+            <nav class="nav-menu">
+                <a href="{{ url_for('index') }}" class="nav-link">📊 Dashboard</a>
+                <a href="{{ url_for('informations') }}" class="nav-link active">📖 Informations</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="info-page glass-panel">
+                <header class="info-header">
+                    <h1>Comprendre le Marché Immobilier</h1>
+                    <p>Un guide simple pour interpréter les données de notre Dashboard.</p>
+                </header>
+
+                <section class="info-section">
+                    <h2>Qu'est-ce que la base DVF ?</h2>
+                    <p>La base <strong>DVF (Demandes de Valeurs Foncières)</strong> est un ensemble de données ouvertes fournies par le gouvernement français. Elle recense l'ensemble des ventes de biens immobiliers (appartements, maisons, dépendances, etc.) réalisées au cours des 5 dernières années.</p>
+                    <p>En croisant ces données avec celles de l'<strong>INSEE</strong>, nous pouvons avoir une vision claire du dynamisme d'une ville par rapport à sa population.</p>
+                </section>
+
+                <section class="info-section">
+                    <h2>Pourquoi utiliser le Prix "Médian" et non la "Moyenne" ?</h2>
+                    <p>En immobilier, la moyenne est souvent <strong>trompeuse</strong>.</p>
+                    <p>Imaginons un quartier où se vendent 9 petits studios à 100 000 € et 1 immense château à 10 000 000 €.</p>
+                    <ul>
+                        <li><strong>La Moyenne</strong> serait de près de 1 090 000 €. Cela donne l'impression que le quartier est hors de prix, ce qui est faux pour 90% des acheteurs.</li>
+                        <li><strong>La Médiane</strong> serait de 100 000 €. La médiane coupe la poire en deux : 50% des biens sont vendus en-dessous, et 50% au-dessus. C'est l'indicateur le plus proche de la <em>réalité du marché</em>.</li>
+                    </ul>
+                </section>
+
+                <section class="info-section">
+                    <h2>L'importance du "Volume" de transactions</h2>
+                    <p>Dans notre tableau de bord, vous remarquerez que la taille des parts du graphique correspond au <strong>Volume</strong> (le nombre de ventes).</p>
+                    <p>C'est une règle d'or en analyse de données : <strong>un prix n'a aucune valeur s'il est basé sur un faible volume</strong>. Si le prix médian d'une maison explose de +50% en un an, mais qu'il n'y a eu que 2 ventes dans toute la ville, l'information n'est pas fiable (on appelle cela un <em>épiphénomène</em>).</p>
+                    <p>C'est pourquoi notre algorithme filtre automatiquement les données et <strong>rejette les groupes ayant moins de 3 transactions</strong>. Seuls les indicateurs fiables vous sont présentés !</p>
+                </section>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>
